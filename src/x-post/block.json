@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "easy-twitter-feed-widget/x-post",
+	"version": "1.0.0",
+	"title": "X Post",
+	"category": "designorbital-starter-blocks",
+	"icon": "twitter",
+	"description": "One post from X, chosen by its link.",
+	"keywords": [ "twitter", "tweet" ],
+	"textdomain": "easy-twitter-feed-widget",
+	"parent": [ "easy-twitter-feed-widget/x-posts" ],
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"name": {
+			"type": "string",
+			"default": ""
+		},
+		"handle": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"date": {
+			"type": "string",
+			"default": ""
+		},
+		"lang": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"avatarUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"avatarId": {
+			"type": "number"
+		}
+	},
+	"usesContext": [ "doxf/display", "doxf/embedTheme" ],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true
+		},
+		"spacing": {
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

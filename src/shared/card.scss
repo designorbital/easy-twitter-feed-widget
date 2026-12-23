@@ -1,0 +1,36 @@
+// Parts the post cards and the Follow card share. Only fixed values and tints
+// of the text color, so the cards fit any theme.
+
+.doxf-logo {
+	flex-shrink: 0;
+	width: 1.25em;
+	height: 1.25em;
+	fill: currentcolor;
+}
+
+.doxf-picture {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: color-mix(in srgb, currentcolor 12%, transparent);
+	font-weight: 600;
+	object-fit: cover;
+}
+
+.doxf-name,
+.doxf-handle {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.doxf-name {
+	font-weight: 600;
+}
+
+.doxf-handle {
+	opacity: 0.75;
+}

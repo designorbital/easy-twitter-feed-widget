@@ -1,0 +1,103 @@
+// One post as a card. The styles of X Posts change it, in x-posts/style.scss.
+
+@use "../shared/card";
+
+.doxf-post {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9em;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+:where(.doxf-post) {
+	padding: 1.25em;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 12px;
+}
+
+.doxf-post__header {
+	container-type: inline-size;
+	position: relative;
+	display: flex;
+	gap: 0.75em;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.doxf-post__author {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+	min-width: 0;
+	line-height: 1.35;
+}
+
+// In a narrow column the picture goes above the name, so names stay whole.
+@container (max-width: 13em) {
+
+	.doxf-post__author {
+		flex-direction: column;
+		align-items: flex-start;
+		width: 100%;
+	}
+
+	.doxf-post__header .doxf-logo {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+	}
+}
+
+// Stronger than the theme's link color, so the cards look the same in every
+// theme. A link color chosen for the post or for all posts still wins.
+.doxf-post a:is(.doxf-post__author, .doxf-post__footer a) {
+	text-decoration: none;
+}
+
+:where(:not(.has-link-color)) > .doxf-post:not(.has-link-color) a:is(.doxf-post__author, .doxf-post__footer a) {
+	color: inherit;
+}
+
+.doxf-post a.doxf-post__author:hover .doxf-name,
+.doxf-post .doxf-post__footer a:hover {
+	text-decoration: underline;
+}
+
+.doxf-post__text {
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.doxf-post__media {
+	align-self: flex-start;
+}
+
+.doxf-post__footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	justify-content: space-between;
+	margin-top: auto;
+	font-size: 0.875em;
+
+	> :first-child:not(:last-child) {
+		opacity: 0.75;
+	}
+}
+
+.doxf-post.is-embed {
+	padding: 0;
+	border: 0;
+
+	.twitter-tweet {
+		margin-block: 0;
+	}
+}
+
+// Editor only: says that X draws the post on the site.
+.doxf-post__note {
+	margin: 0;
+	font-size: 0.8em;
+	opacity: 0.75;
+}

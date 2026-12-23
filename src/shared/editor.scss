@@ -1,0 +1,26 @@
+// Editor only: the design window, forms and picture buttons.
+
+.doxf-designs .block-editor-block-patterns-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 24px;
+}
+
+.doxf-picture-control,
+.doxf-form__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.doxf-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+	font-size: 13px;
+
+	.components-notice {
+		margin: 0;
+	}
+}

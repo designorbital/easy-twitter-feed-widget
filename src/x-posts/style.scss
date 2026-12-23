@@ -1,0 +1,85 @@
+// The block styles: each one changes the post cards inside. Zero-specificity
+// selectors, so colors, padding and borders chosen for a post win.
+
+.doxf-posts {
+	box-sizing: border-box;
+}
+
+:where(.doxf-posts.is-style-soft > .doxf-post:not(.is-embed)) {
+	border-color: transparent;
+	background-color: color-mix(in srgb, currentcolor 6%, transparent);
+}
+
+:where(.doxf-posts.is-style-lines > .doxf-post:not(.is-embed)) {
+	padding: 1.25em 0;
+	border-width: 0 0 1px;
+	border-radius: 0;
+}
+
+:where(.doxf-posts.is-style-lines > .doxf-post:not(.is-embed):last-child) {
+	border-bottom-width: 0;
+}
+
+:where(.doxf-posts.is-style-compact > .doxf-post:not(.is-embed)) {
+	padding: 0;
+	border-width: 0;
+	border-radius: 0;
+	font-size: 0.875em;
+}
+
+.doxf-posts.is-style-compact {
+
+	.doxf-post {
+		gap: 0.5em;
+	}
+
+	.doxf-picture {
+		width: 32px;
+		height: 32px;
+	}
+}
+
+:where(.doxf-posts.is-style-quote > .doxf-post:not(.is-embed)) {
+	padding: 0;
+	border-width: 0;
+	border-radius: 0;
+}
+
+.doxf-posts.is-style-quote .doxf-post:not(.is-embed) {
+
+	.doxf-post__text {
+		order: -1;
+		font-size: clamp(1.35em, 1em + 1.5vw, 2em);
+		line-height: 1.4;
+	}
+}
+
+// The text sits in the bubble, the author below it.
+:where(.doxf-posts.is-style-bubble > .doxf-post:not(.is-embed)) {
+	padding: 0;
+	border-width: 0;
+	border-radius: 0;
+}
+
+.doxf-posts.is-style-bubble .doxf-post:not(.is-embed) {
+
+	.doxf-post__text {
+		position: relative;
+		order: -1;
+		margin-bottom: 0.6em;
+		padding: 1.25em;
+		border-radius: 16px;
+		background: color-mix(in srgb, currentcolor 8%, transparent);
+
+		&::after {
+			position: absolute;
+			top: 100%;
+			inset-inline-start: 16px;
+			width: 16px;
+			height: 10px;
+			background: inherit;
+			clip-path: polygon(0 0, 100% 0, 50% 100%);
+			content: "";
+		}
+	}
+}

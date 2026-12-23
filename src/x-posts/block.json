@@ -1,0 +1,122 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "easy-twitter-feed-widget/x-posts",
+	"version": "1.0.0",
+	"title": "X Posts",
+	"category": "designorbital-starter-blocks",
+	"icon": "twitter",
+	"description": "Show posts from X (Twitter) that you choose, as fast cards in your theme’s look. Paste the links of the posts; no API key needed.",
+	"keywords": [ "twitter", "tweet", "feed", "x post" ],
+	"textdomain": "easy-twitter-feed-widget",
+	"attributes": {
+		"display": {
+			"type": "string",
+			"enum": [ "cards", "embed" ],
+			"default": "cards"
+		},
+		"embedTheme": {
+			"type": "string",
+			"enum": [ "light", "dark" ],
+			"default": "light"
+		}
+	},
+	"allowedBlocks": [ "easy-twitter-feed-widget/x-post" ],
+	"providesContext": {
+		"doxf/display": "display",
+		"doxf/embedTheme": "embedTheme"
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"layout": {
+			"default": {
+				"type": "grid",
+				"minimumColumnWidth": "16rem"
+			},
+			"allowSwitching": false,
+			"allowInheriting": false
+		},
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": [ "top", "bottom" ],
+			"padding": true,
+			"blockGap": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"styles": [
+		{
+			"name": "default",
+			"label": "Cards",
+			"isDefault": true
+		},
+		{
+			"name": "soft",
+			"label": "Soft"
+		},
+		{
+			"name": "lines",
+			"label": "Lines"
+		},
+		{
+			"name": "bubble",
+			"label": "Bubbles"
+		},
+		{
+			"name": "quote",
+			"label": "Large"
+		},
+		{
+			"name": "compact",
+			"label": "Compact"
+		}
+	],
+	"example": {
+		"viewportWidth": 640,
+		"innerBlocks": [
+			{
+				"name": "easy-twitter-feed-widget/x-post",
+				"attributes": {
+					"handle": "MarsCuriosity",
+					"name": "Curiosity Rover",
+					"url": "https://x.com/MarsCuriosity/status/232348380431544320",
+					"text": "I&#039;m safely on the surface of Mars. GALE CRATER I AM IN YOU!!!",
+					"date": "2012-08-06",
+					"lang": "en"
+				}
+			},
+			{
+				"name": "easy-twitter-feed-widget/x-post",
+				"attributes": {
+					"handle": "Philae2014",
+					"name": "Philae Lander",
+					"url": "https://x.com/Philae2014/status/532564514051735552",
+					"text": "Touchdown! My new address: 67P!",
+					"date": "2014-11-12",
+					"lang": "en"
+				}
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,287 @@
+// Settings → Easy Twitter Feed Widget: the sidebar, then the screens.
+
+.doxf-admin-page {
+
+	#wpcontent {
+		padding-inline-start: 0;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+}
+
+.doxf-app {
+	display: flex;
+	min-height: calc(100vh - 32px);
+	background: #f6f7f7;
+	font-size: 13px;
+}
+
+/* Sidebar */
+.doxf-app__sidebar {
+	position: sticky;
+	top: 32px;
+	display: flex;
+	flex: 0 0 232px;
+	flex-direction: column;
+	gap: 16px;
+	height: calc(100vh - 32px);
+	padding: 16px 12px;
+	border-inline-end: 1px solid #e0e0e0;
+	background: #fff;
+	box-sizing: border-box;
+	transition: flex-basis 0.2s;
+
+	nav {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 16px;
+		min-height: 0;
+		overflow-y: auto;
+	}
+}
+
+.doxf-app__nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.doxf-app__nav-heading {
+	margin: 0 0 4px;
+	padding: 0 10px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.doxf-app__brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	padding: 0 10px;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.doxf-app__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: 6px;
+	color: #1e1e1e;
+	fill: currentcolor;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s;
+
+	svg {
+		flex-shrink: 0;
+	}
+
+	&:hover,
+	&:focus {
+		background: rgba(0, 0, 0, 0.05);
+		color: #1e1e1e;
+	}
+
+	&:focus {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: -2px;
+		box-shadow: none;
+	}
+
+	&[aria-current="page"] {
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: #fff;
+	}
+}
+
+.doxf-app__collapse.components-button {
+	align-self: flex-end;
+}
+
+.doxf-app.is-collapsed {
+
+	.doxf-app__sidebar {
+		flex-basis: 68px;
+	}
+
+	.doxf-app__brand,
+	.doxf-app__nav-heading,
+	.doxf-app__link-label {
+		display: none;
+	}
+
+	.doxf-app__nav-group + .doxf-app__nav-group {
+		padding-top: 12px;
+		border-top: 1px solid #e0e0e0;
+	}
+
+	.doxf-app__collapse.components-button {
+		align-self: center;
+	}
+
+	.doxf-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+/* Screens */
+.doxf-loading {
+	padding: 24px;
+}
+
+.doxf-app__content {
+	flex: 1;
+	min-width: 0;
+	padding: 32px 40px 48px;
+	box-sizing: border-box;
+}
+
+.doxf-app__header {
+	margin-bottom: 24px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	p {
+		margin: 6px 0 0;
+		color: #646970;
+		font-size: 14px;
+	}
+}
+
+.doxf-card {
+	display: grid;
+	gap: 16px;
+	align-content: start;
+	justify-items: start;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	ol {
+		margin-inline-start: 18px;
+	}
+}
+
+.doxf-card [role="status"]:empty {
+	display: none;
+}
+
+.doxf-welcome {
+
+	h2 {
+		font-size: 18px;
+	}
+
+	p {
+		max-width: 60ch;
+		margin-top: -8px;
+		color: #646970;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+}
+
+.doxf-welcome__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	color: #646970;
+}
+
+.doxf-columns,
+.doxf-help-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+	gap: 24px;
+}
+
+.doxf-columns,
+.doxf-help-cards,
+.doxf-notice-card {
+	margin-top: 24px;
+}
+
+.doxf-help-cards h2 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+
+	svg {
+		flex-shrink: 0;
+		color: var(--wp-admin-theme-color, #3858e9);
+		fill: currentcolor;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.doxf-app {
+		min-height: calc(100vh - 46px);
+	}
+
+	// Always compact here, to leave room for the content.
+	.doxf-app .doxf-app__sidebar {
+		top: 46px;
+		flex-basis: 56px;
+		height: calc(100vh - 46px);
+		padding: 12px 8px;
+	}
+
+	.doxf-app .doxf-app__brand,
+	.doxf-app .doxf-app__nav-heading,
+	.doxf-app .doxf-app__link-label,
+	.doxf-app .doxf-app__collapse {
+		display: none;
+	}
+
+	.doxf-app .doxf-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+
+	.doxf-app__content {
+		padding: 20px 16px 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.doxf-app__sidebar,
+	.doxf-app__link {
+		transition: none;
+	}
+}

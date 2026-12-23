@@ -1,0 +1,92 @@
+// The Follow on X card and its block styles. The old widget uses them too.
+
+@use "../shared/card";
+
+.doxf-follow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+:where(.doxf-follow) {
+	padding: 1.25em;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 12px;
+}
+
+.doxf-follow__body {
+	flex: 1 1 10em;
+	min-width: 0;
+}
+
+.doxf-follow__profile {
+	display: inline-block;
+	line-height: 1.35;
+}
+
+// Stronger than the theme's link color, which can be unreadable on a dark
+// card. A link color chosen for the block itself still wins.
+.doxf-follow a.doxf-follow__profile {
+	text-decoration: none;
+}
+
+.doxf-follow:not(.has-link-color) a.doxf-follow__profile {
+	color: inherit;
+}
+
+.doxf-follow .doxf-follow__text {
+	margin: 0.4em 0 0;
+}
+
+.doxf-follow__button {
+	display: inline-flex;
+	gap: 0.5em;
+	align-items: center;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+:where(.doxf-follow.is-style-soft) {
+	border-color: transparent;
+	background-color: color-mix(in srgb, currentcolor 6%, transparent);
+}
+
+:where(.doxf-follow.is-style-dark) {
+	border-color: transparent;
+	background-color: #0f1419;
+	color: #fff;
+}
+
+.doxf-follow.is-style-dark .doxf-follow__button {
+	background-color: #fff;
+	color: #0f1419;
+}
+
+.doxf-follow.is-style-centered {
+	flex-direction: column;
+	text-align: center;
+
+	.doxf-follow__body {
+		flex: none;
+		max-width: 100%;
+	}
+
+	.doxf-picture {
+		width: 72px;
+		height: 72px;
+	}
+}
+
+:where(.doxf-follow.is-style-line, .doxf-follow.is-style-button) {
+	padding: 0;
+	border-width: 0;
+	border-radius: 0;
+}
+
+.doxf-follow.is-style-line .doxf-follow__text,
+.doxf-follow.is-style-button .doxf-picture,
+.doxf-follow.is-style-button .doxf-follow__body {
+	display: none;
+}

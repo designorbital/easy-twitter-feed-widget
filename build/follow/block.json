@@ -1,0 +1,113 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-twitter-feed-widget/follow",
+  "version": "1.0.0",
+  "title": "Follow on X",
+  "category": "designorbital-starter-blocks",
+  "icon": "twitter",
+  "description": "A small card with your name, picture and a button to follow you on X (Twitter).",
+  "keywords": [
+    "twitter",
+    "social",
+    "profile",
+    "button"
+  ],
+  "textdomain": "easy-twitter-feed-widget",
+  "attributes": {
+    "handle": {
+      "type": "string",
+      "default": ""
+    },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonText": {
+      "type": "string",
+      "default": ""
+    },
+    "avatarUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "avatarId": {
+      "type": "number"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Card",
+      "isDefault": true
+    },
+    {
+      "name": "centered",
+      "label": "Centered"
+    },
+    {
+      "name": "soft",
+      "label": "Soft"
+    },
+    {
+      "name": "dark",
+      "label": "Dark"
+    },
+    {
+      "name": "line",
+      "label": "One line"
+    },
+    {
+      "name": "button",
+      "label": "Button only"
+    }
+  ],
+  "example": {
+    "viewportWidth": 420,
+    "attributes": {
+      "handle": "WordPress",
+      "name": "WordPress",
+      "text": "News, releases and stories from the WordPress community."
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
