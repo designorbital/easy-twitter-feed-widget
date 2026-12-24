@@ -1,6 +1,7 @@
-// Settings → Easy Twitter Feed Widget: the sidebar, then the screens.
+// The admin page: the sidebar, then the screens.
 
-.doxf-admin-page {
+// Only while the page is shown: other content can take its place.
+#wpwrap:has(#doxf-settings) {
 
 	#wpcontent {
 		padding-inline-start: 0;
@@ -12,6 +13,11 @@
 
 	#wpbody-content {
 		padding-bottom: 0;
+	}
+
+	// WordPress's own notices, above the page.
+	#wpbody-content > .notice {
+		margin: 16px 20px;
 	}
 }
 
@@ -199,6 +205,11 @@
 	display: none;
 }
 
+.doxf-block__note {
+	color: #646970;
+	font-size: 12px;
+}
+
 .doxf-welcome {
 
 	h2 {
@@ -229,10 +240,40 @@
 	gap: 24px;
 }
 
-.doxf-columns,
-.doxf-help-cards,
-.doxf-notice-card {
-	margin-top: 24px;
+// At most three cards in a row: a fourth column of 26% never fits.
+.doxf-blocks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(max(280px, 26%), 100%), 1fr));
+	gap: 24px;
+	max-width: 1400px;
+}
+
+// The Dashboard: the main cards, and help in a column beside them.
+.doxf-dashboard {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 24px;
+	align-items: start;
+
+	.doxf-help-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.doxf-dashboard__main {
+	display: grid;
+	gap: 24px;
+}
+
+@media (max-width: 1200px) {
+
+	.doxf-dashboard {
+		grid-template-columns: minmax(0, 1fr);
+
+		.doxf-help-cards {
+			grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		}
+	}
 }
 
 .doxf-help-cards h2 {
@@ -244,6 +285,30 @@
 		flex-shrink: 0;
 		color: var(--wp-admin-theme-color, #3858e9);
 		fill: currentcolor;
+	}
+}
+
+.doxf-block__head {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	min-height: 26px;
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.doxf-block__links {
+	display: flex;
+	flex-shrink: 0;
+	gap: 4px;
+	margin: 0;
+
+	li {
+		margin: 0;
 	}
 }
 

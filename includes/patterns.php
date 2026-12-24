@@ -76,10 +76,12 @@ function doxf_pattern_follow( $style, $text ) {
 		'easy-twitter-feed-widget/follow',
 		array_filter(
 			array(
-				'handle'    => 'WordPress',
-				'name'      => 'WordPress',
-				'text'      => $text,
-				'className' => $style ? 'is-style-' . $style : '',
+				'handle'     => 'WordPress',
+				'name'       => 'WordPress',
+				'text'       => $text,
+				// Previews do not show the button's placeholder.
+				'buttonText' => esc_html__( 'Follow', 'easy-twitter-feed-widget' ),
+				'className'  => $style ? 'is-style-' . $style : '',
 			)
 		),
 		''

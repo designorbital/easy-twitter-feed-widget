@@ -183,7 +183,10 @@ export default function Edit( { name, clientId, attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				<BlockVariationPicker
 					icon={ xLogo }
-					label={ __( 'X Posts', 'easy-twitter-feed-widget' ) }
+					label={ __(
+						'X Posts (DesignOrbital)',
+						'easy-twitter-feed-widget'
+					) }
 					instructions={ __(
 						'Choose a layout to start from.',
 						'easy-twitter-feed-widget'
@@ -203,7 +206,10 @@ export default function Edit( { name, clientId, attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				<Placeholder
 					icon={ xLogo }
-					label={ __( 'X Posts', 'easy-twitter-feed-widget' ) }
+					label={ __(
+						'X Posts (DesignOrbital)',
+						'easy-twitter-feed-widget'
+					) }
 					instructions={
 						step === 'links'
 							? undefined

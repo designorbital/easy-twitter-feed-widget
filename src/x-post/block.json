@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "easy-twitter-feed-widget/x-post",
 	"version": "1.0.0",
-	"title": "X Post",
+	"title": "X Post (DesignOrbital)",
 	"category": "designorbital-starter-blocks",
 	"icon": "twitter",
 	"description": "One post from X, chosen by its link.",

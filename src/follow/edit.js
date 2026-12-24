@@ -106,7 +106,10 @@ export default function Edit( { name, clientId, attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				<Placeholder
 					icon={ xLogo }
-					label={ __( 'Follow on X', 'easy-twitter-feed-widget' ) }
+					label={ __(
+						'Follow on X (DesignOrbital)',
+						'easy-twitter-feed-widget'
+					) }
 					instructions={ __(
 						'Enter your X username, then choose a ready-made design or start blank.',
 						'easy-twitter-feed-widget'

@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "easy-twitter-feed-widget/x-posts",
 	"version": "1.0.0",
-	"title": "X Posts",
+	"title": "X Posts (DesignOrbital)",
 	"category": "designorbital-starter-blocks",
 	"icon": "twitter",
 	"description": "Show posts from X (Twitter) that you choose, as fast cards in your theme’s look. Paste the links of the posts; no API key needed.",

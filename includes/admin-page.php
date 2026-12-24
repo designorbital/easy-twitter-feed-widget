@@ -1,7 +1,7 @@
 <?php
 /**
- * Settings → Easy Twitter Feed Widget: the plugin's admin page, with its Dashboard and Settings
- * screens.
+ * Settings → Easy Twitter Feed Widget: the plugin's admin page. Its screens are
+ * in src/admin/index.js.
  *
  * @package EasyTwitterFeedWidget
  */
@@ -24,34 +24,16 @@ function doxf_add_admin_page() {
 
 	if ( $hook ) {
 		add_action( 'admin_print_scripts-' . $hook, 'doxf_enqueue_admin_page' );
-		add_action( 'load-' . $hook, 'doxf_prepare_admin_page' );
 	}
 }
 add_action( 'admin_menu', 'doxf_add_admin_page' );
-
-/**
- * Hooks up what only this page needs.
- */
-function doxf_prepare_admin_page() {
-	add_filter( 'admin_body_class', 'doxf_admin_body_class' );
-}
-
-/**
- * Marks the page so its styles can adjust the wp-admin layout.
- *
- * @param string $classes Body classes.
- * @return string Body classes.
- */
-function doxf_admin_body_class( $classes ) {
-	return $classes . ' doxf-admin-page';
-}
 
 /**
  * Prints the element the page is drawn into by build/admin/index.js.
  */
 function doxf_render_admin_page() {
 	printf(
-		'<div id="doxf-admin"><p class="doxf-loading">%s</p></div>',
+		'<div id="doxf-settings"><p class="doxf-loading">%s</p></div>',
 		esc_html__( 'Loading…', 'easy-twitter-feed-widget' )
 	);
 }
@@ -70,6 +52,7 @@ function doxf_enqueue_admin_page() {
 	$data  = array(
 		'version'          => DOXF_VERSION,
 		'links'            => doxf_get_links(),
+		'blocks'           => doxf_get_block_cards(),
 		'newPageUrl'       => admin_url( 'post-new.php?post_type=page' ),
 		'hasStarterBlocks' => defined( 'DOSB_VERSION' ),
 		'widget'           => doxf_get_widget_options(),
@@ -99,7 +82,7 @@ function doxf_plugin_action_links( $links ) {
 		$links,
 		sprintf(
 			'<a href="%1$s">%2$s</a>',
-			esc_url( admin_url( 'options-general.php?page=' . DOXF_ADMIN_PAGE ) ),
+			esc_url( admin_url( 'options-general.php?page=' . DOXF_ADMIN_PAGE . '#/get-started' ) ),
 			esc_html__( 'Get started', 'easy-twitter-feed-widget' )
 		)
 	);

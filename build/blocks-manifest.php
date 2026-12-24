@@ -9,7 +9,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'easy-twitter-feed-widget/follow',
 		'version' => '1.0.0',
-		'title' => 'Follow on X',
+		'title' => 'Follow on X (DesignOrbital)',
 		'category' => 'designorbital-starter-blocks',
 		'icon' => 'twitter',
 		'description' => 'A small card with your name, picture and a button to follow you on X (Twitter).',
@@ -104,14 +104,6 @@ return array(
 				'label' => 'Button only'
 			)
 		),
-		'example' => array(
-			'viewportWidth' => 420,
-			'attributes' => array(
-				'handle' => 'WordPress',
-				'name' => 'WordPress',
-				'text' => 'News, releases and stories from the WordPress community.'
-			)
-		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -122,7 +114,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'easy-twitter-feed-widget/x-post',
 		'version' => '1.0.0',
-		'title' => 'X Post',
+		'title' => 'X Post (DesignOrbital)',
 		'category' => 'designorbital-starter-blocks',
 		'icon' => 'twitter',
 		'description' => 'One post from X, chosen by its link.',
@@ -209,7 +201,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'easy-twitter-feed-widget/x-posts',
 		'version' => '1.0.0',
-		'title' => 'X Posts',
+		'title' => 'X Posts (DesignOrbital)',
 		'category' => 'designorbital-starter-blocks',
 		'icon' => 'twitter',
 		'description' => 'Show posts from X (Twitter) that you choose, as fast cards in your theme’s look. Paste the links of the posts; no API key needed.',

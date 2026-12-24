@@ -156,7 +156,10 @@ export default function Edit( {
 			<div { ...blockProps }>
 				<Placeholder
 					icon={ xLogo }
-					label={ __( 'X Post', 'easy-twitter-feed-widget' ) }
+					label={ __(
+						'X Post (DesignOrbital)',
+						'easy-twitter-feed-widget'
+					) }
 				>
 					<form
 						className="doxf-form"

@@ -14,7 +14,10 @@ const scope = [ 'block', 'transform' ];
 const variations = [
 	{
 		name: 'grid',
-		title: __( 'X Posts in columns', 'easy-twitter-feed-widget' ),
+		title: __(
+			'X Posts in columns (DesignOrbital)',
+			'easy-twitter-feed-widget'
+		),
 		description: __(
 			'Posts beside each other; fewer columns on small screens.',
 			'easy-twitter-feed-widget'
@@ -26,7 +29,10 @@ const variations = [
 	},
 	{
 		name: 'list',
-		title: __( 'X Posts in a list', 'easy-twitter-feed-widget' ),
+		title: __(
+			'X Posts in a list (DesignOrbital)',
+			'easy-twitter-feed-widget'
+		),
 		description: __(
 			'Posts below each other.',
 			'easy-twitter-feed-widget'

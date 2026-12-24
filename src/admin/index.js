@@ -1,6 +1,6 @@
 /**
- * Settings → Easy Twitter Feed Widget: a sidebar with the plugin's screens. A new
- * feature gets its own entry in NAV, once it works.
+ * Settings → Easy Twitter Feed Widget: a sidebar with the plugin's screens. A new feature
+ * gets its own entry in NAV, once it works.
  */
 
 /**
@@ -10,8 +10,10 @@ import { Button } from '@wordpress/components';
 import { createRoot, useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
+	blockDefault,
 	chevronLeft,
 	chevronRight,
+	help,
 	home,
 	Icon,
 	settings,
@@ -20,7 +22,9 @@ import {
 /**
  * Internal dependencies
  */
+import Blocks from './blocks';
 import Dashboard from './dashboard';
+import GetStarted from './get-started';
 import Settings from './settings';
 import './admin.scss';
 
@@ -33,6 +37,23 @@ const NAV = [
 				label: __( 'Dashboard', 'easy-twitter-feed-widget' ),
 				icon: home,
 				Component: Dashboard,
+			},
+			{
+				id: 'get-started',
+				label: __( 'Get started', 'easy-twitter-feed-widget' ),
+				icon: help,
+				Component: GetStarted,
+			},
+		],
+	},
+	{
+		heading: __( 'Build', 'easy-twitter-feed-widget' ),
+		items: [
+			{
+				id: 'blocks',
+				label: __( 'Blocks', 'easy-twitter-feed-widget' ),
+				icon: blockDefault,
+				Component: Blocks,
 			},
 		],
 	},
@@ -153,7 +174,7 @@ function App() {
 	);
 }
 
-const container = document.getElementById( 'doxf-admin' );
+const container = document.getElementById( 'doxf-settings' );
 
 if ( container ) {
 	createRoot( container ).render( <App /> );

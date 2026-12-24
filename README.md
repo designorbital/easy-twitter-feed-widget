@@ -6,7 +6,7 @@ Show the X (formerly Twitter) posts you choose, and a Follow on X card, with blo
 
 **[Download the plugin](https://wordpress.org/plugins/easy-twitter-feed-widget/)** from WordPress.org, or search for "Easy Twitter Feed Widget" under **Plugins → Add New Plugin**. Please do not use "Code → Download ZIP": its folder has the wrong name.
 
-[Live demo](https://plugins.designorbital.com/easy-twitter-feed-widget-plugin/) | [Documentation](https://designorbital.com/wordpress-doc/how-to-show-x-posts-in-wordpress/) | [Plugin page](https://designorbital.com/wordpress-plugin/free-wordpress-twitter-feed-plugin/)
+[Live Preview](https://plugins.designorbital.com/easy-twitter-feed-widget-plugin/) | [Documentation](https://designorbital.com/wordpress-doc/how-to-show-x-posts-in-wordpress/) | [Free Themes](https://designorbital.com/theme-price/free/) | [More Free Blocks](https://wordpress.org/plugins/designorbital-starter-blocks/) | [GitHub](https://github.com/designorbital/easy-twitter-feed-widget)
 
 Easy Twitter Feed Widget adds two blocks for X, formerly Twitter:
 
@@ -38,10 +38,6 @@ Your widget and its settings are kept. Because X's timeline often stays empty fo
 
 [DesignOrbital Starter Blocks](https://wordpress.org/plugins/designorbital-starter-blocks/) adds more free blocks, such as a slider, counters and a countdown.
 
-### Source code
-
-The readable source of the built files is in the `src` folder. Build it with `npm install` and `npm run build`.
-
 This plugin is made by DesignOrbital and is not connected to or endorsed by X Corp.
 
 ## External services
@@ -57,7 +53,8 @@ With the default settings, your visitors' browsers do not connect to X until the
 
 1. In your dashboard, go to **Plugins → Add New Plugin** and search for "Easy Twitter Feed Widget".
 2. Install and activate the plugin.
-3. Edit a page and add the **X Posts** or **Follow on X** block.
+3. The plugin's page opens, with the first steps. You find it later under **Settings → Easy Twitter Feed Widget**.
+4. Edit a page and add the **X Posts** or **Follow on X** block.
 
 ## Frequently Asked Questions
 
@@ -99,7 +96,36 @@ The card keeps the text it had. Select the post and use the refresh button in it
 
 ![The X Posts block and its settings in the editor.](.github/assets/screenshot-4.png)
 
+## Source code
+
+The full source code of this plugin is public: see [Easy Twitter Feed Widget on GitHub](https://github.com/designorbital/easy-twitter-feed-widget). The scripts and styles in the plugin's `build` folder are the minified version of it.
+
+To build the plugin yourself:
+
+1. Install [Node.js](https://nodejs.org/) 24.15 or later.
+2. Download the source code from [GitHub](https://github.com/designorbital/easy-twitter-feed-widget).
+3. In its folder, run `npm install`, then `npm run build`.
+
+The built files are written to the `build` folder.
+
+### Help us improve it
+
+Are you a developer? We would love your help to make this plugin better for everyone.
+
+* Found a bug or have an idea? [Open an issue on GitHub](https://github.com/designorbital/easy-twitter-feed-widget/issues).
+* Want to fix or improve something? [Send a pull request](https://github.com/designorbital/easy-twitter-feed-widget/pulls). For a bigger change, please open an issue first, so we can talk about it.
+
+We read every issue and pull request, and the changes we accept go into the next version.
+
 ## Changelog
+
+### 1.0.1 - 2026-12-24
+
+* New: Get started and Blocks screens under Settings → Easy Twitter Feed Widget, and a clearer Dashboard. The page opens after you activate the plugin.
+* New: After two weeks, a small notice asks administrators for a review. One click closes it for good.
+* Improved: The blocks show “(DesignOrbital)” after their names in the editor, so you can tell them from similar blocks of other plugins.
+* Fixed: The previews of the Follow on X designs show the word “Follow” on the button.
+* Improved: The readable source code is now [on GitHub](https://github.com/designorbital/easy-twitter-feed-widget), so the plugin is smaller.
 
 ### 1.0.0
 
@@ -117,6 +143,9 @@ The card keeps the text it had. Select the post and use the refresh button in it
 * Update: Fixed text domain.
 
 ## Upgrade Notice
+
+### 1.0.1
+A page to get started and a clearer Dashboard. Your posts, cards and widgets stay as they are.
 
 ### 1.0.0
 X's free timeline no longer loads reliably, so the old widget now shows a Follow on X card. You can switch back in the settings. New blocks: X Posts and Follow on X.
